@@ -17,8 +17,10 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        Category::factory(25)->create();
-        Author::factory(10)->create();
-        Book::factory(200)->create();
+        $this->call([
+            CategorySeeder::class,
+            AuthorSeeder::class,
+            BookSeeder::class,
+        ]);
     }
 }

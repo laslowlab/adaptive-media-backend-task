@@ -19,7 +19,7 @@ class BookFactory extends Factory
     {
         return [
             "author_id" => rand(1, 10),
-            "category_id" => rand(1, 25),
+            "category_id" => rand(1, 9),
             "title" => fake()->unique()->sentence(),
             "release_date" => fake()->date(),
             "price_huf" => fake()->numberBetween(1000, 15000),
