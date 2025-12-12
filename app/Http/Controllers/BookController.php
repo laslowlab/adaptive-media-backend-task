@@ -2,9 +2,11 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\StoreBookRequest;
 use App\Http\Resources\BookResource;
 use App\Models\Book;
 use Illuminate\Http\Request;
+use Symfony\Component\HttpFoundation\Response;
 
 class BookController extends Controller
 {
@@ -19,9 +21,20 @@ class BookController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
+    public function store(StoreBookRequest $request)
     {
-        //
+        $book = Book::create(
+            $request->validated()
+        );
+
+        if (! $book) {
+            return [
+                'message' => 'Book not created',
+                'status' => Response::HTTP_BAD_REQUEST
+            ];
+        }
+
+        return response($book->toResource(BookResource::class), Response::HTTP_CREATED);
     }
 
     /**
