@@ -3,19 +3,23 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\StoreBookRequest;
-use App\Http\Resources\BookResource;
+use App\Http\Resources\BookItemResource;
+use App\Http\Resources\BookListResource;
 use App\Models\Book;
+use App\Utils\ExchangeConverter;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
 
 class BookController extends Controller
 {
+    use ExchangeConverter;
+
     /**
      * Display a listing of the resource.
      */
     public function index()
     {
-        return BookResource::collection(Book::with(['category', 'author'])->get());
+        return BookListResource::collection(Book::with(['category', 'author'])->get());
     }
 
     /**
@@ -34,7 +38,7 @@ class BookController extends Controller
             ];
         }
 
-        return response($book->toResource(BookResource::class), Response::HTTP_CREATED);
+        return response($book->toResource(BookListResource::class), Response::HTTP_CREATED);
     }
 
     /**
@@ -51,6 +55,6 @@ class BookController extends Controller
             ], 404);
         }
 
-        return $book->toResource(BookResource::class);
+        return $book->toResource(BookItemResource::class);
     }
 }
