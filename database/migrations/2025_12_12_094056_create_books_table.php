@@ -15,7 +15,7 @@ return new class extends Migration
             $table->id();
             $table->foreignId('author_id')->constrained();
             $table->foreignId('category_id')->nullable()->constrained();
-            $table->string('title');
+            $table->string('title')->unique();
             $table->date('release_date');
             $table->integer('price_huf');
             $table->timestamps();
