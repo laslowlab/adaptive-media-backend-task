@@ -7,6 +7,7 @@ use App\Http\Resources\BookItemResource;
 use App\Http\Resources\BookListResource;
 use App\Models\Book;
 use App\Utils\ExchangeConverter;
+use Illuminate\Database\Query\Builder;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
 
@@ -56,5 +57,14 @@ class BookController extends Controller
         }
 
         return $book->toResource(BookItemResource::class);
+    }
+
+    public function expensiveBooks(Request $request)
+    {
+        return BookListResource::collection(
+            Book::with(['category', 'author'])->where('price_huf', '>', function(Builder $query) {
+                $query->selectRaw('avg(b.price_huf)')->from('books as b');
+            })->get()
+        );
     }
 }
